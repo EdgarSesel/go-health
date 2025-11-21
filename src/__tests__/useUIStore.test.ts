@@ -1,8 +1,8 @@
 import { renderHook, act } from '@testing-library/react';
 import { useUIStore } from '@/store/useUIStore';
 
-describe('UI Store Logic', () => {
-  // Reset store before each test
+describe('useUIStore', () => {
+  // Reset the store before each test to ensure clean state
   beforeEach(() => {
     const { result } = renderHook(() => useUIStore());
     act(() => {
@@ -11,39 +11,39 @@ describe('UI Store Logic', () => {
     });
   });
 
-  it('should toggle the mobile menu', () => {
+  it('should have default state closed', () => {
+    const { result } = renderHook(() => useUIStore());
+    expect(result.current.isMobileMenuOpen).toBe(false);
+    expect(result.current.isContactOpen).toBe(false);
+  });
+
+  it('should toggle mobile menu', () => {
     const { result } = renderHook(() => useUIStore());
 
-    expect(result.current.isMobileMenuOpen).toBe(false);
-
+    // 1. Open it
     act(() => {
       result.current.toggleMobileMenu();
     });
-
     expect(result.current.isMobileMenuOpen).toBe(true);
 
+    // 2. Close it via toggle
     act(() => {
       result.current.toggleMobileMenu();
     });
-
     expect(result.current.isMobileMenuOpen).toBe(false);
   });
 
-  it('should open and close the contact drawer', () => {
+  it('should handle contact drawer actions', () => {
     const { result } = renderHook(() => useUIStore());
-
-    expect(result.current.isContactOpen).toBe(false);
 
     act(() => {
       result.current.openContact();
     });
-
     expect(result.current.isContactOpen).toBe(true);
 
     act(() => {
       result.current.closeContact();
     });
-
     expect(result.current.isContactOpen).toBe(false);
   });
 });
