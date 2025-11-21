@@ -5,6 +5,7 @@ import { Menu, X } from 'lucide-react';
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import { useUIStore } from '@/store/useUIStore';
+import Image from 'next/image'; 
 
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -32,7 +33,15 @@ export const Header = () => {
           `}
         >
           <Link href="/" className="flex-shrink-0 cursor-pointer" onClick={closeMobileMenu}>
-            <img src="https://gohealth.solutions/app/uploads/2025/09/HoHealth-Logo-Header.svg" alt="Logo" className="h-6 md:h-8" />
+            <div className="relative h-6 md:h-8 w-[120px] md:w-[160px]"> 
+              <Image 
+                src="https://gohealth.solutions/app/uploads/2025/09/HoHealth-Logo-Header.svg" 
+                alt="Go Health Logo" 
+                fill
+                className="object-contain" 
+                priority // Important for LCP (Largest Contentful Paint)
+              />
+            </div>
           </Link>
           
           {/* Desktop Nav */}
@@ -56,7 +65,7 @@ export const Header = () => {
           </div>
 
           {/* Mobile Menu Toggle */}
-          <button onClick={toggleMobileMenu} className="md:hidden p-2 text-black">
+          <button onClick={toggleMobileMenu} className="md:hidden p-2 text-black" aria-label="Toggle menu">
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </motion.nav>

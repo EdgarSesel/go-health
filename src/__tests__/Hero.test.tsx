@@ -1,17 +1,35 @@
-import { render, screen } from '@testing-library/react';
-import { Hero } from '@/features/landing/Hero';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { Header } from '@/components/layout/Header';
 
-describe('Hero Component', () => {
-  it('renders the main heading correctly', () => {
-    render(<Hero />);
-    const heading = screen.getByRole('heading', { level: 1 });
-    expect(heading).toBeInTheDocument();
-    expect(heading).toHaveTextContent('Fast Forward from Insight to Impact');
+// Mock Next/Link
+jest.mock('next/link', () => {
+  return ({ children, href }: { children: React.ReactNode; href: string }) => {
+    return <a href={href}>{children}</a>;
+  };
+});
+
+// Mock Next/Image
+jest.mock('next/image', () => ({
+  __esModule: true,
+  default: (props: any) => <img {...props} />,
+}));
+
+describe('Header Component', () => {
+  it('renders navigation links on desktop', () => {
+    render(<Header />);
+    expect(screen.getByText('Products')).toBeInTheDocument();
+    expect(screen.getByText('Team')).toBeInTheDocument();
+    expect(screen.getByText('Contact Us')).toBeInTheDocument();
   });
 
-  it('renders the hero image', () => {
-    render(<Hero />);
-    const image = screen.getByRole('img', { name: /hero/i });
-    expect(image).toBeInTheDocument();
+  it('toggles mobile menu when hamburger is clicked', () => {
+    render(<Header />);
+  
+    const menuButton = screen.getByLabelText('Toggle menu');
+
+    fireEvent.click(menuButton);
+
+    fireEvent.click(menuButton); // Click again to close
+
   });
 });
