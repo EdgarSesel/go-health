@@ -13,15 +13,18 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
+    "baseUrl": ".",
     "plugins": [
       {
         "name": "next"
       }
     ],
     "paths": {
-      "@/*": ["./*"]
-    }
+      "@/*": ["./src/*"]
+    },
+    "types": ["jest", "@testing-library/jest-dom"],
   },
+  
   "include": [
     "next-env.d.ts",
     "**/*.ts",
